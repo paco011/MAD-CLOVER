@@ -84,6 +84,31 @@ ul {
     border: 0;
 }
 
+/* Inline SVG Icons (Phosphor Icons 同一デザインの軽量インライン化) */
+.svg-sprite {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.ph-icon {
+    width: 1em;
+    height: 1em;
+    display: inline-block;
+    vertical-align: -0.125em;
+    fill: currentColor;
+    flex-shrink: 0;
+}
+
+.feature-list .icon .ph-icon,
+.faq-icon .ph-icon,
+.success-icon .ph-icon,
+.english-support h4 .ph-icon {
+    vertical-align: middle;
+}
+
 /* Typography */
 .highlight {
     color: var(--clr-blue);
@@ -106,6 +131,13 @@ ul {
     text-align: left;
 }
 
+.section-heading {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: inherit;
+}
+
 .section-title {
     font-family: 'Source Serif 4', 'Source Serif Pro', Georgia, serif;
     font-size: 2.6rem;
@@ -120,6 +152,7 @@ ul {
 }
 
 .section-subtitle {
+    display: block;
     font-size: 0.85rem;
     color: var(--clr-text-light);
     font-weight: 500;
@@ -699,6 +732,25 @@ background-image: url('hero-bg.webp');    background-size: cover;
     box-shadow: 0 0 0 3px rgba(0, 86, 151, 0.1);
 }
 
+.inline-text-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
+    letter-spacing: inherit;
+    cursor: pointer;
+    display: inline;
+}
+
+.inline-text-btn:focus-visible {
+    outline: 2px solid var(--clr-blue);
+    outline-offset: 2px;
+    border-radius: 2px;
+}
+
 #link-privacy-inline,
 #btn-close-form {
     color: var(--clr-blue);
@@ -719,7 +771,7 @@ background-image: url('hero-bg.webp');    background-size: cover;
     text-align: left;
 }
 
-.english-support h5 {
+.english-support h4 {
     font-size: 0.95rem;
     font-weight: 700;
     color: var(--clr-title);
@@ -729,7 +781,7 @@ background-image: url('hero-bg.webp');    background-size: cover;
     gap: 6px;
 }
 
-.english-support h5 i {
+.english-support h4 .ph-icon {
     color: var(--clr-blue);
     font-size: 1.1rem;
 }
@@ -853,6 +905,12 @@ footer {
     margin-top: 80px;
 }
 
+.details-heading {
+    margin: 0;
+    font-size: inherit;
+    font-weight: inherit;
+}
+
 .details-title {
     font-family: 'Source Serif 4', 'Source Serif Pro', Georgia, serif;
     font-size: 1.35rem;
@@ -862,9 +920,18 @@ footer {
     display: flex;
     align-items: center;
     gap: 12px;
+    background: transparent;
+    border: none;
     border-bottom: 1px solid rgba(45, 55, 72, 0.12);
-    padding-bottom: 12px;
+    padding: 0 0 12px 0;
+    text-align: left;
     letter-spacing: 0.04em;
+}
+
+.details-title:focus-visible {
+    outline: 2px solid var(--clr-blue);
+    outline-offset: 4px;
+    border-radius: 2px;
 }
 
 .details-title-left {
@@ -1088,6 +1155,7 @@ footer {
     to { opacity: 1; transform: translateY(0); }
 }
 
+.tab-content h3,
 .tab-content h4 {
     align-items: center;
     color: var(--clr-blue); /* 深い青 */
@@ -1231,6 +1299,7 @@ footer {
     align-items: center;
 }
 
+.modal-header h2,
 .modal-header h3 {
     font-size: 1.25rem;
     font-weight: 800;
@@ -1368,6 +1437,7 @@ footer {
     animation: scalePop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
+.success-content h2,
 .success-content h3 {
     font-size: 1.5rem;
     font-weight: 800;
@@ -1435,6 +1505,13 @@ footer {
     transform: translateY(-4px);
     box-shadow: 0 12px 28px rgba(51, 65, 85, 0.12);
     border-color: rgba(51, 65, 85, 0.2);
+}
+
+.faq-question-heading {
+    margin: 0;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
 }
 
 .faq-question {
@@ -1874,6 +1951,25 @@ footer {
 }
 
 /* ② 見出しのテキスト配置（中央寄せを100%維持します） */
+.faq-section-toggle {
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    font: inherit;
+    color: inherit;
+    letter-spacing: inherit;
+    line-height: inherit;
+    cursor: pointer;
+    text-align: center;
+}
+
+.faq-section-toggle:focus-visible {
+    outline: 2px solid var(--clr-blue);
+    outline-offset: 6px;
+    border-radius: 4px;
+}
+
 .faq .section-header .section-title {
     display: inline-block;
     position: relative;
@@ -2005,7 +2101,8 @@ footer {
     .contact-form-card {
         padding: 36px 36px;
     }
-    #form-cta-container span i {
+    #form-cta-container span i,
+    #form-cta-container span .ph-icon {
         font-size: 2.2rem;
     }
     #form-cta-container h3 {
@@ -2056,6 +2153,18 @@ footer {
 /* 体育館アクセスモーダル */
 .gym-modal-content {
     max-width: 480px;
+}
+
+.gym-panel {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    flex: 1 1 auto;
+    overflow: hidden;
+}
+
+.gym-panel[hidden] {
+    display: none;
 }
 
 .gym-modal-header {
