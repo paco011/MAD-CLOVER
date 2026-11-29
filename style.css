@@ -359,6 +359,17 @@ background-image: url('hero-bg.webp');    background-size: cover;
 /* ==========================================================================
    Hero Typography & Brand Block（スクショの書体・シャドウ・配置を完全再現）
    ========================================================================== */
+@keyframes heroFadeInUp {
+    from {
+        opacity: 0.01;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
 .hero-brand-block {
     position: relative;
     /* ユーザー指定：左下に1センチくらい移動 */
@@ -367,6 +378,13 @@ background-image: url('hero-bg.webp');    background-size: cover;
     display: inline-flex;
     flex-direction: column;
     align-items: flex-start;
+    animation: heroFadeInUp 0.8s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-brand-block {
+        animation: none;
+    }
 }
 
 .hero-eyebrow {
