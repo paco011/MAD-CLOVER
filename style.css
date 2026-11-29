@@ -932,6 +932,7 @@ footer {
 .details-title {
     font-family: 'Source Serif 4', 'Source Serif Pro', Georgia, serif;
     font-size: 1.35rem;
+    line-height: inherit;
     color: var(--clr-title);
     font-weight: 600;
     margin-bottom: 32px;
